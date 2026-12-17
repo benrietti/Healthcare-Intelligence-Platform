@@ -517,8 +517,8 @@ table rpt_encounter_risk_scorecard
 				let
 				    Source = GoogleBigQuery.Database(),
 				    #"healthcare-intelligence-512118" = Source{[Name="healthcare-intelligence-512118"]}[Data],
-				    healthcare_capstone_analytics_Schema = #"healthcare-intelligence-512118"{[Name="healthcare_capstone_analytics",Kind="Schema"]}[Data],
-				    rpt_encounter_risk_scorecard_View = healthcare_capstone_analytics_Schema{[Name="rpt_encounter_risk_scorecard",Kind="View"]}[Data]
+				    healthcare_intelligence_analytics_Schema = #"healthcare-intelligence-512118"{[Name="healthcare_intelligence_analytics",Kind="Schema"]}[Data],
+				    rpt_encounter_risk_scorecard_View = healthcare_intelligence_analytics_Schema{[Name="rpt_encounter_risk_scorecard",Kind="View"]}[Data]
 				in
 				    rpt_encounter_risk_scorecard_View
 

@@ -5,12 +5,12 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from healthcare_capstone.generator import generate_dataset
-from healthcare_capstone.ingest_gcp import ingest_dataset
+from healthcare_intelligence.generator import generate_dataset
+from healthcare_intelligence.ingest_gcp import ingest_dataset
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="healthcare-capstone")
+    parser = argparse.ArgumentParser(prog="healthcare-intelligence")
     subparsers = parser.add_subparsers(dest="command", required=True)
     generate = subparsers.add_parser("generate", help="generate synthetic source CSVs")
     generate.add_argument("--output", type=Path, default=Path("data/generated"))
@@ -21,7 +21,7 @@ def build_parser() -> argparse.ArgumentParser:
     ingest.add_argument("--input", type=Path, default=Path("data/generated"))
     ingest.add_argument("--project-id", required=True)
     ingest.add_argument("--bucket", required=True)
-    ingest.add_argument("--dataset", default="healthcare_capstone_raw")
+    ingest.add_argument("--dataset", default="healthcare_intelligence_raw")
     ingest.add_argument("--location", default="US")
     return parser
 

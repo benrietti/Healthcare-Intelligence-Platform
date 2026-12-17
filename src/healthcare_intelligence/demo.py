@@ -1,4 +1,4 @@
-"""Reproducible local build and evidence for the synthetic portfolio platform.
+"""Reproducible local build and evidence for the synthetic Healthcare Intelligence Platform.
 
 Runs without cloud credentials. Cloud SQL and Power BI require their own
 execution/refresh validation; local evidence never implies cloud deployment.
@@ -19,9 +19,9 @@ from sklearn.preprocessing import OneHotEncoder
 from sklearn.ensemble import HistGradientBoostingClassifier, HistGradientBoostingRegressor
 from sklearn.dummy import DummyClassifier, DummyRegressor
 from sklearn.metrics import roc_auc_score, average_precision_score, brier_score_loss, mean_absolute_error, mean_squared_error, r2_score
-from healthcare_capstone.generator import generate_dataset
-from healthcare_capstone.ml.features import ADMISSION_FEATURES
-from healthcare_capstone.ml.monitoring import drift_report, explain, local_explanations
+from healthcare_intelligence.generator import generate_dataset
+from healthcare_intelligence.ml.features import ADMISSION_FEATURES
+from healthcare_intelligence.ml.monitoring import drift_report, explain, local_explanations
 
 CLAIM_FEATURES = ('payer','billed_amount','authorization_present','documentation_complete','procedure_group')
 
@@ -151,8 +151,8 @@ def build(out: Path, patient_count=2000, seed=42):
     for c in ['events_missing_timestamp','events_missing_department','events_arriving_over_24h_late']:quality[c+'_rate']=quality[c]/quality.clinical_event_count
     quality.to_csv(reports/'rpt_data_quality_overview.csv')
     frame.groupby(['admission_date','facility_id','service_line']).agg(encounter_count=('encounter_id','size'),length_of_stay_hours_avg=('length_of_stay_hours','mean'),readmitted_30d_rate=('readmitted_30d','mean'),billed_amount_total=('billed_amount','sum'),paid_amount_total=('paid_amount','sum')).to_csv(reports/'rpt_facility_daily_summary.csv')
-    from healthcare_capstone.operations import build_operations
-    from healthcare_capstone.edi import submission_segment, remittance_segment, parse_segments
+    from healthcare_intelligence.operations import build_operations
+    from healthcare_intelligence.edi import submission_segment, remittance_segment, parse_segments
     build_operations(encounters,reports)
     edi=out/'edi';edi.mkdir(exist_ok=True)
     subset=claims.head(50).to_dict('records')

@@ -174,8 +174,8 @@ table rpt_data_quality_overview
 				let
 				    Source = GoogleBigQuery.Database(),
 				    #"healthcare-intelligence-512118" = Source{[Name="healthcare-intelligence-512118"]}[Data],
-				    healthcare_capstone_analytics_Schema = #"healthcare-intelligence-512118"{[Name="healthcare_capstone_analytics",Kind="Schema"]}[Data],
-				    rpt_data_quality_overview_View = healthcare_capstone_analytics_Schema{[Name="rpt_data_quality_overview",Kind="View"]}[Data]
+				    healthcare_intelligence_analytics_Schema = #"healthcare-intelligence-512118"{[Name="healthcare_intelligence_analytics",Kind="Schema"]}[Data],
+				    rpt_data_quality_overview_View = healthcare_intelligence_analytics_Schema{[Name="rpt_data_quality_overview",Kind="View"]}[Data]
 				in
 				    rpt_data_quality_overview_View
 

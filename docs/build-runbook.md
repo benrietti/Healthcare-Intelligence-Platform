@@ -1,6 +1,6 @@
-# Portfolio capability build and validation
+# Capability build and validation
 
-This build adds the portfolio capabilities to the synthetic healthcare project.
+This build adds the platform capabilities to the synthetic healthcare project.
 The local run is executable without GCP or Power BI. Cloud execution and Power BI
 rendering/refresh are separate acceptance steps and are not implied by source files.
 
@@ -14,7 +14,7 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -e . -r requirements-demo.txt
 python -m unittest discover -s tests -v
-python -m healthcare_capstone.demo --output data/demo --patients 2000 --seed 42
+python -m healthcare_intelligence.demo --output data/demo --patients 2000 --seed 42
 python scripts/quality_gate.py --input data/demo
 python scripts/render_demo.py --input data/demo
 ```
@@ -29,7 +29,7 @@ response ownership. `quality_gate.json` is a blocking pass/fail result.
 
 ## What is implemented
 
-| Portfolio capability | Implementation and evidence |
+| Capability | Implementation and evidence |
 |---|---|
 | Deterministic synthetic source and anomaly manifest | Generator and existing source tests; extra claim-submission attributes and source taxonomy codes |
 | Admission-time readmission and LOS experiments | Explicit admission feature allowlist; chronological holdout; purged immature labels; corrected row identity; saved models and metrics |
@@ -78,17 +78,17 @@ Authenticate ADC with your normal GCP workflow. Set these environment variables:
 
 - `GCP_PROJECT_ID`: your existing project ID (not its display name).
 - `GCP_BUCKET`: your existing synthetic landing bucket.
-- `DBT_RAW_DATASET`: `healthcare_capstone_raw`.
-- `DBT_ANALYTICS_DATASET`: `healthcare_capstone_analytics`.
-- `ML_PREDICTIONS_DATASET`: `healthcare_capstone_ml`.
+- `DBT_RAW_DATASET`: `healthcare_intelligence_raw`.
+- `DBT_ANALYTICS_DATASET`: `healthcare_intelligence_analytics`.
+- `ML_PREDICTIONS_DATASET`: `healthcare_intelligence_ml`.
 - `SOURCE_OBSERVATION_END`: `2025-12-31` for the current generated horizon.
 
 Load a newly generated batch because the source schemas now include claim submission
 attributes and synthetic event codes. Then run:
 
 ```bash
-python -m healthcare_capstone.cli generate --output data/generated --patients 2000
-python -m healthcare_capstone.cli ingest-gcp --project-id YOUR_PROJECT_ID --bucket YOUR_BUCKET
+python -m healthcare_intelligence.cli generate --output data/generated --patients 2000
+python -m healthcare_intelligence.cli ingest-gcp --project-id YOUR_PROJECT_ID --bucket YOUR_BUCKET
 python scripts/cloud_build.py
 python scripts/query_budget.py
 python scripts/cloud_monitor.py
@@ -102,7 +102,7 @@ only after reviewing the intended workload. Cloud monitoring exits nonzero for
 stale input, historical ingestion failures, poor source quality or drift warnings.
 Investigate alerts; do not disable checks just to obtain a passing deployment.
 
-For GitHub cloud execution configure the `portfolio-cloud` environment and its
+For GitHub cloud execution configure the `gcp-cloud` environment and its
 GCP variables shown in `.github/workflows/cloud-validation.yml`. Workload Identity
 Federation must be configured in GCP. Source/test validation runs on PRs; cloud
 execution is manual and requires the authorized environment. No workflow execution
@@ -138,7 +138,7 @@ Power BI screenshots before presenting the platform as deployed and verified.
 
 After the first cloud deployment, set the repository variable
 `ENABLE_CLOUD_PR_CHECKS=true` to enable BigQuery dry-run checks on internal PRs.
-The protected `portfolio-cloud` environment supplies the GCP identity. Fork PRs
+The protected `gcp-cloud` environment supplies the GCP identity. Fork PRs
 only run local validation. Compiled SELECT statements are dry-run, not executed;
 referenced datasets and views must already exist. The workflow checks both query
 validity and estimated bytes without overwriting production tables.

@@ -83,6 +83,6 @@ table rpt_claim_denial_queue
 				let
 				    Source = GoogleBigQuery.Database(),
 				    Project = Source{[Name="healthcare-intelligence-512118"]}[Data],
-				    Schema = Project{[Name="healthcare_capstone_analytics",Kind="Schema"]}[Data],
+				    Schema = Project{[Name="healthcare_intelligence_analytics",Kind="Schema"]}[Data],
 				    Data = Schema{[Name="rpt_claim_denial_queue",Kind="View"]}[Data]
 				in Data

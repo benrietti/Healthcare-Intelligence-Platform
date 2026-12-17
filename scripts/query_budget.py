@@ -3,7 +3,7 @@ import json
 import os
 from pathlib import Path
 from google.cloud import bigquery
-project=os.environ['GCP_PROJECT_ID'];dataset=os.environ.get('DBT_ANALYTICS_DATASET','healthcare_capstone_analytics');client=bigquery.Client(project=project)
+project=os.environ['GCP_PROJECT_ID'];dataset=os.environ.get('DBT_ANALYTICS_DATASET','healthcare_intelligence_analytics');client=bigquery.Client(project=project)
 limit=int(os.environ.get('MAX_QUERY_BYTES',str(1024**3)));results=[]
 for table in ['rpt_encounter_risk_scorecard','rpt_data_quality_overview','rpt_claim_denial_queue','rpt_model_drift']:
  job=client.query(f'SELECT * FROM `{project}.{dataset}.{table}`',job_config=bigquery.QueryJobConfig(dry_run=True,use_query_cache=False))

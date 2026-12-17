@@ -2,13 +2,13 @@ import unittest
 import tempfile
 from pathlib import Path
 import pandas as pd
-from healthcare_capstone.ml.features import chronological_split, available_events, ADMISSION_FEATURES
-from healthcare_capstone.ml.monitoring import population_stability_index, drift_report
-from healthcare_capstone.operations import reconcile_beds
-from healthcare_capstone.edi import submission_segment,remittance_segment,parse_segments
-from healthcare_capstone.demo import quality_checks,fit_model
+from healthcare_intelligence.ml.features import chronological_split, available_events, ADMISSION_FEATURES
+from healthcare_intelligence.ml.monitoring import population_stability_index, drift_report
+from healthcare_intelligence.operations import reconcile_beds
+from healthcare_intelligence.edi import submission_segment,remittance_segment,parse_segments
+from healthcare_intelligence.demo import quality_checks,fit_model
 
-class PortfolioTests(unittest.TestCase):
+class PlatformTests(unittest.TestCase):
     def test_features_exclude_future_outcomes_and_keep_row_identity(self):
         x=pd.DataFrame(dict(admission_ts=pd.date_range('2024-01-01',periods=10,tz='UTC')[::-1],facility_id=['a']*10,length_of_stay_hours=range(10),readmitted_30d=[0,1]*5,paid_amount=1000,discharge_disposition='home'),index=range(30,40))
         result=chronological_split(x,'readmitted_30d')

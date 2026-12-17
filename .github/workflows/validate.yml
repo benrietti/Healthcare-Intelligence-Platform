@@ -19,7 +19,7 @@ jobs:
       - run: pip install -e . -r requirements-demo.txt dbt-bigquery==1.9.2
       - run: PYTHONPATH=src python -m unittest discover -s tests -v
       - run: python scripts/validate_report_source.py
-      - run: python -m healthcare_capstone.demo --output data/demo --patients 1000
+      - run: python -m healthcare_intelligence.demo --output data/demo --patients 1000
       - run: python scripts/quality_gate.py --input data/demo
       - name: Parse dbt models without cloud execution
         run: dbt parse --project-dir warehouse --profiles-dir warehouse
@@ -39,7 +39,7 @@ jobs:
     if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && vars.ENABLE_CLOUD_PR_CHECKS == 'true'
     needs: local-validation
     runs-on: ubuntu-latest
-    environment: portfolio-cloud
+    environment: gcp-cloud
     permissions:
       contents: read
       id-token: write

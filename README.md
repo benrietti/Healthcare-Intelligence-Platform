@@ -22,14 +22,14 @@ A synthetic-data healthcare platform with source code for generation, cloud infr
 | CI and Airflow | Definitions implemented |
 | Power BI denial-risk and monitoring page | Source implemented |
 
-See [the build runbook](docs/portfolio-build-runbook.md) for reproducible commands,
+See [the build runbook](docs/build-runbook.md) for reproducible commands,
 acceptance checks and the exact distinction between local evidence and cloud/BI validation.
 
 ## Run the full local demonstration
 
 ```bash
 python -m pip install -e . -r requirements-demo.txt
-python -m healthcare_capstone.demo --output data/demo --patients 2000 --seed 42
+python -m healthcare_intelligence.demo --output data/demo --patients 2000 --seed 42
 python scripts/quality_gate.py --input data/demo
 python scripts/render_demo.py --input data/demo
 ```
@@ -42,7 +42,7 @@ Requires Python 3.10 or later. The generator uses only the Python standard libra
 
 ```bash
 python -m pip install -e .
-python -m healthcare_capstone.cli generate --output data/generated --patients 500 --seed 42
+python -m healthcare_intelligence.cli generate --output data/generated --patients 500 --seed 42
 ```
 
 The command writes four CSV files and a manifest:
@@ -61,20 +61,20 @@ After applying the reviewed Terraform plan and authenticating with Application D
 
 ```bash
 export GCP_PROJECT_ID="your-gcp-project-id"
-export DBT_RAW_DATASET="healthcare_capstone_raw"
-export DBT_ANALYTICS_DATASET="healthcare_capstone_analytics"
-python -m healthcare_capstone.cli ingest-gcp \
+export DBT_RAW_DATASET="healthcare_intelligence_raw"
+export DBT_ANALYTICS_DATASET="healthcare_intelligence_analytics"
+python -m healthcare_intelligence.cli ingest-gcp \
   --project-id "$GCP_PROJECT_ID" \
   --bucket "your-terraform-output-bucket" \
   --dataset "$DBT_RAW_DATASET"
 ```
 
-The ingestion command refuses a batch without a synthetic-only manifest, writes each run to an immutable GCS prefix, loads the four raw tables, and checks BigQuery row counts against the manifest. Each accepted batch replaces the current raw snapshot; this is a portfolio/demo workflow, not a multi-tenant production ingest service.
+The ingestion command refuses a batch without a synthetic-only manifest, writes each run to an immutable GCS prefix, loads the four raw tables, and checks BigQuery row counts against the manifest. Each accepted batch replaces the current raw snapshot; this is a demonstration workflow, not a multi-tenant production ingest service.
 
 ## Project layout
 
 ```text
-src/healthcare_capstone/   deterministic synthetic data generator
+src/healthcare_intelligence/   deterministic synthetic data generator
 tests/                     unit tests for data and anomaly contracts
 infra/terraform/           GCP bucket, BigQuery dataset, and service account
 warehouse/                 dbt project and BigQuery models

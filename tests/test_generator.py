@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from healthcare_capstone.generator import generate_dataset
+from healthcare_intelligence.generator import generate_dataset
 
 
 class GeneratorTests(unittest.TestCase):

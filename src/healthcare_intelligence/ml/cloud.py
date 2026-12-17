@@ -3,12 +3,12 @@ import os
 from pathlib import Path
 import pandas as pd
 from google.cloud import bigquery
-from healthcare_capstone.demo import fit_model,CLAIM_FEATURES
-from healthcare_capstone.ml.features import engineer_features,load_encounter_frame,ADMISSION_FEATURES
+from healthcare_intelligence.demo import fit_model,CLAIM_FEATURES
+from healthcare_intelligence.ml.features import engineer_features,load_encounter_frame,ADMISSION_FEATURES
 
 
 def train_cloud_model(name):
-    project=os.environ['GCP_PROJECT_ID'];analytics=os.environ.get('DBT_ANALYTICS_DATASET','healthcare_capstone_analytics');ml=os.environ.get('ML_PREDICTIONS_DATASET','healthcare_capstone_ml')
+    project=os.environ['GCP_PROJECT_ID'];analytics=os.environ.get('DBT_ANALYTICS_DATASET','healthcare_intelligence_analytics');ml=os.environ.get('ML_PREDICTIONS_DATASET','healthcare_intelligence_ml')
     client=bigquery.Client(project=project)
     if name=='claim_denial':
         frame=client.query(f'SELECT * FROM `{project}.{analytics}.stg_claims` WHERE adjudicated_at IS NOT NULL').to_dataframe()

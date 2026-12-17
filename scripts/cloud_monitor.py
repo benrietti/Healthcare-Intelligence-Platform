@@ -7,7 +7,7 @@ from google.cloud import bigquery
 
 
 def main():
-    project=os.environ['GCP_PROJECT_ID'];dataset=os.environ.get('DBT_ANALYTICS_DATASET','healthcare_capstone_analytics');ml=os.environ.get('ML_PREDICTIONS_DATASET','healthcare_capstone_ml')
+    project=os.environ['GCP_PROJECT_ID'];dataset=os.environ.get('DBT_ANALYTICS_DATASET','healthcare_intelligence_analytics');ml=os.environ.get('ML_PREDICTIONS_DATASET','healthcare_intelligence_ml')
     policy=json.loads(Path('monitoring/policy.json').read_text());client=bigquery.Client(project=project)
     row=next(iter(client.query(f'''select max(last_ingest_run_at) as last_run,
      sum(ingest_run_failure_count) as failures,

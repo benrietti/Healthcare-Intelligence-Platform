@@ -205,8 +205,8 @@ table rpt_facility_daily_summary
 				let
 				    Source = GoogleBigQuery.Database(),
 				    #"healthcare-intelligence-512118" = Source{[Name="healthcare-intelligence-512118"]}[Data],
-				    healthcare_capstone_analytics_Schema = #"healthcare-intelligence-512118"{[Name="healthcare_capstone_analytics",Kind="Schema"]}[Data],
-				    rpt_facility_daily_summary_View = healthcare_capstone_analytics_Schema{[Name="rpt_facility_daily_summary",Kind="View"]}[Data]
+				    healthcare_intelligence_analytics_Schema = #"healthcare-intelligence-512118"{[Name="healthcare_intelligence_analytics",Kind="Schema"]}[Data],
+				    rpt_facility_daily_summary_View = healthcare_intelligence_analytics_Schema{[Name="rpt_facility_daily_summary",Kind="View"]}[Data]
 				in
 				    rpt_facility_daily_summary_View
 

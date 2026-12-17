@@ -1,4 +1,4 @@
 project_id     = "replace-with-your-gcp-project-id"
 location       = "US"
-dataset_prefix = "healthcare_capstone"
+dataset_prefix = "healthcare_intelligence"
 environment    = "dev"

@@ -64,7 +64,7 @@ def load_encounter_frame(
     """Query encounter + patient marts into a pandas DataFrame."""
     project = project or os.environ["GCP_PROJECT_ID"]
     dataset = dataset or os.environ.get(
-        "DBT_ANALYTICS_DATASET", "healthcare_capstone_analytics"
+        "DBT_ANALYTICS_DATASET", "healthcare_intelligence_analytics"
     )
     from google.cloud import bigquery
     client = bigquery.Client(project=project)

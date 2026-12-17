@@ -2,9 +2,9 @@ version: 2
 
 sources:
   - name: synthetic_raw
-    description: "Synthetic source data loaded by the capstone ingestion stage."
+    description: "Synthetic source data loaded by the platform ingestion stage."
     database: "{{ env_var('GCP_PROJECT_ID') }}"
-    schema: "{{ env_var('DBT_RAW_DATASET', 'healthcare_capstone_raw') }}"
+    schema: "{{ env_var('DBT_RAW_DATASET', 'healthcare_intelligence_raw') }}"
     tables:
       - name: patients
         columns:

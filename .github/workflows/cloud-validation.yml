@@ -7,12 +7,12 @@ permissions:
 jobs:
   warehouse:
     runs-on: ubuntu-latest
-    environment: portfolio-cloud
+    environment: gcp-cloud
     env:
       GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
-      DBT_RAW_DATASET: healthcare_capstone_raw
-      DBT_ANALYTICS_DATASET: healthcare_capstone_analytics
-      ML_PREDICTIONS_DATASET: healthcare_capstone_ml
+      DBT_RAW_DATASET: healthcare_intelligence_raw
+      DBT_ANALYTICS_DATASET: healthcare_intelligence_analytics
+      ML_PREDICTIONS_DATASET: healthcare_intelligence_ml
     steps:
       - uses: actions/checkout@v4
       - uses: google-github-actions/auth@v2
@@ -23,8 +23,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -e . -r requirements-demo.txt -r requirements-gcp.txt dbt-bigquery==1.9.2
-      - run: python -m healthcare_capstone.cli generate --output data/generated --patients 2000
-      - run: python -m healthcare_capstone.cli ingest-gcp --project-id "$GCP_PROJECT_ID" --bucket "${{ vars.GCP_BUCKET }}"
+      - run: python -m healthcare_intelligence.cli generate --output data/generated --patients 2000
+      - run: python -m healthcare_intelligence.cli ingest-gcp --project-id "$GCP_PROJECT_ID" --bucket "${{ vars.GCP_BUCKET }}"
       - run: PYTHONPATH=src python scripts/cloud_build.py
       - run: python scripts/query_budget.py
       - run: python scripts/cloud_monitor.py

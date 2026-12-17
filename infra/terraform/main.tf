@@ -15,14 +15,14 @@ resource "google_project_service" "required_apis" {
 }
 
 resource "google_storage_bucket" "landing" {
-  name                        = "${var.project_id}-hc-capstone-${random_id.suffix.hex}"
+  name                        = "${var.project_id}-hc-intel-${random_id.suffix.hex}"
   location                    = var.location
   storage_class               = "STANDARD"
   uniform_bucket_level_access = true
   public_access_prevention    = "enforced"
   force_destroy               = false
   labels = {
-    app         = "healthcare-capstone"
+    app         = "healthcare-intelligence"
     environment = var.environment
     data        = "synthetic"
   }
@@ -43,12 +43,12 @@ resource "google_bigquery_dataset" "datasets" {
   for_each = toset(["raw", "analytics", "ml"])
 
   dataset_id                 = "${var.dataset_prefix}_${each.value}"
-  friendly_name              = "Healthcare capstone ${each.value} (${var.environment})"
-  description                = "Synthetic healthcare capstone ${each.value} data; no patient or employer data."
+  friendly_name              = "Healthcare Intelligence Platform ${each.value} (${var.environment})"
+  description                = "Synthetic Healthcare Intelligence Platform ${each.value} data; no patient or employer data."
   location                   = var.location
   delete_contents_on_destroy = false
   labels = {
-    app         = "healthcare-capstone"
+    app         = "healthcare-intelligence"
     environment = var.environment
     data        = "synthetic"
     layer       = each.value
@@ -58,9 +58,9 @@ resource "google_bigquery_dataset" "datasets" {
 }
 
 resource "google_service_account" "pipeline" {
-  account_id   = "hc-capstone-${var.environment}"
-  display_name = "Healthcare capstone ${var.environment} pipeline"
-  description  = "Demo-only identity for the synthetic healthcare capstone pipeline."
+  account_id   = "hc-intel-${var.environment}"
+  display_name = "Healthcare Intelligence Platform ${var.environment} pipeline"
+  description  = "Demo-only identity for the synthetic Healthcare Intelligence Platform pipeline."
 
   depends_on = [google_project_service.required_apis]
 }

@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from healthcare_capstone.generator import (
+from healthcare_intelligence.generator import (
     CLAIM_FIELDS,
     ENCOUNTER_FIELDS,
     EVENT_FIELDS,
@@ -61,7 +61,7 @@ def ingest_dataset(
     input_dir: Path,
     project_id: str,
     bucket_name: str,
-    dataset_id: str = "healthcare_capstone_raw",
+    dataset_id: str = "healthcare_intelligence_raw",
     location: str = "US",
 ) -> dict[str, Any]:
     """Upload CSVs and atomically publish to BigQuery.

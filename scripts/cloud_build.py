@@ -10,8 +10,8 @@ import sys
 from pathlib import Path
 import pandas as pd
 from google.cloud import bigquery
-from healthcare_capstone.demo import fit_model, CLAIM_FEATURES
-from healthcare_capstone.ml.features import load_encounter_frame,engineer_features,ADMISSION_FEATURES
+from healthcare_intelligence.demo import fit_model, CLAIM_FEATURES
+from healthcare_intelligence.ml.features import load_encounter_frame,engineer_features,ADMISSION_FEATURES
 
 
 def dbt(*args):
@@ -19,7 +19,7 @@ def dbt(*args):
 
 
 def main():
-    project=os.environ['GCP_PROJECT_ID'];analytics=os.environ.get('DBT_ANALYTICS_DATASET','healthcare_capstone_analytics');ml=os.environ.get('ML_PREDICTIONS_DATASET','healthcare_capstone_ml')
+    project=os.environ['GCP_PROJECT_ID'];analytics=os.environ.get('DBT_ANALYTICS_DATASET','healthcare_intelligence_analytics');ml=os.environ.get('ML_PREDICTIONS_DATASET','healthcare_intelligence_ml')
     client=bigquery.Client(project=project)
     dataset=bigquery.Dataset(f'{project}.{ml}');dataset.location=os.environ.get('GCP_LOCATION','US');client.create_dataset(dataset,exists_ok=True)
     # Build only the upstream encounter mart before prediction sources exist.
@@ -46,7 +46,7 @@ def main():
         for row in json.loads((out/'models'/name/'drift.json').read_text()):
             drift.append(dict(model_name=name,**row,evaluated_at=pd.Timestamp.now(tz='UTC')))
     client.load_table_from_dataframe(pd.DataFrame(drift),f'{project}.{ml}.model_drift',job_config=bigquery.LoadJobConfig(write_disposition='WRITE_TRUNCATE')).result()
-    from healthcare_capstone.operations import build_operations
+    from healthcare_intelligence.operations import build_operations
     # Milestones are a clearly labeled synthetic design demo seeded separately.
     build_operations(frame,Path('warehouse/seeds'))
     beds=pd.read_csv('warehouse/seeds/bed_milestones.csv')
